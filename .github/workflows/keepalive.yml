@@ -2,7 +2,7 @@ name: Keep Appwrite Alive
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 jobs:
@@ -14,4 +14,5 @@ jobs:
         run: |
           curl -X POST \
             "https://fra.cloud.appwrite.io/v1/functions/6a114274001e41580786/executions" \
-            -H "X-Appwrite-Project: 69f2e19a00218fea645f"
+            -H "X-Appwrite-Project: 69f2e19a00218fea645f" \
+            -H "X-Appwrite-Key: ${{ secrets.APPWRITE_API_KEY }}"
