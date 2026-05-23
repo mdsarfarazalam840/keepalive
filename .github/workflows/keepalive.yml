@@ -1,0 +1,17 @@
+name: Keep Appwrite Alive
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping Appwrite Function
+        run: |
+          curl -X POST \
+            "https://fra.cloud.appwrite.io/v1/functions/6a114274001e41580786/executions" \
+            -H "X-Appwrite-Project: 69f2e19a00218fea645f"
